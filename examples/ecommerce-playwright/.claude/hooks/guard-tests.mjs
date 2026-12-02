@@ -45,7 +45,8 @@ if (state.isData(r) && ap.data[r]) {
   block(`${r} is approved test data, and changed data can hide a bug. Describe the change and why in hitl/findings.md and let the human make it.`);
 }
 if (state.isConfig(r) && ap.config[r]) {
-  block(`${r} is the suite's approved configuration (which tests run, where, and the gate's own settings). Describe the change in hitl/findings.md; the human edits it and approves it.`);
+  const what = /^(hitl\/|\.claude\/)/.test(r) ? 'part of the approval gate itself' : "the suite's approved configuration (which tests run, and where)";
+  block(`${r} is ${what}. Describe the change you need in hitl/findings.md; the human edits it and approves it.`);
 }
 if (!state.isTestSource(r)) process.exit(0);
 

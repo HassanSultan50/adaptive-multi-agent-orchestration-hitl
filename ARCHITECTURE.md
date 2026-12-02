@@ -104,8 +104,10 @@ flowchart LR
 - `.claude/hooks/guard-tests.mjs` compares a proposed write (from `Write`, `Edit`, `MultiEdit`
   or Playwright's `generator_write_test`) with the approved meaning and blocks any change to an
   approved test; it also guards plans, test data, baselines and the records.
-  `.claude/hooks/guard-commands.mjs` blocks `--update-snapshots` and shell writes to the records
-  or baselines.
+  `.claude/hooks/guard-commands.mjs` blocks `--update-snapshots` and shell writes to the records,
+  baselines, test data and configuration.
+- The gate protects itself: its code (`hitl/*.mjs`), hooks, settings and the test-reviewer agent
+  are approved as whole files, so an agent cannot switch the gate off by editing it.
 - `npm run hitl -- check` fails CI on anything unapproved, whoever changed it. The review packet
   (`hitl/packet.mjs`) puts failures, skips with reasons, pending approvals, healed tests, lint
   findings and the agents' findings on one page next to the HTML report.

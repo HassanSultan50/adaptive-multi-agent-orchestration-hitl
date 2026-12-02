@@ -1,5 +1,10 @@
 # E-commerce testing with Playwright, with a human in the loop
 
+> **First time here?** Follow the step-by-step guide in the
+> [repository README](../../README.md#getting-started-test-an-online-shop): installing
+> everything, the first run, setting up Claude Code, and the exact prompts to plan, write, check,
+> approve and heal tests. This page is the reference.
+
 End-to-end tests for an online shop, written and maintained with AI agents, where a person
 approves every test plan, every change to what a test checks, and every screenshot baseline.
 Agents do the typing and the healing; a human owns the expectations.
@@ -58,17 +63,16 @@ npm run agents:init   # generates Playwright's planner, generator and healer age
 claude
 ```
 
-Then, for example:
+The loop, with the exact prompts in the [repository README](../../README.md#step-6-your-first-session-plan-write-check-and-approve-tests):
 
-1. "Use the playwright-test-planner agent to plan tests for the wishlist page." The plan lands
-   in `specs/`. Read it; approve it in your terminal with `npm run hitl -- approve --only plan`,
-   or tell Claude in your own words.
-2. "Use the playwright-test-generator agent to write the tests in specs/wishlist.md."
-3. "Run npm run lint and the test-reviewer agent on the new tests."
-4. Read `npm run hitl -- diff`, then approve.
-5. Later, when the shop's markup changes: "Use the playwright-test-healer agent on the failing
-   tests." It may fix locators and waits. If it tries to change what a test checks, the hook
-   blocks it and it writes its finding to `hitl/findings.md` for you instead.
+1. The `playwright-test-planner` subagent writes a plan in `specs/`. You read it and approve it
+   (`npm run hitl -- approve --only plan`, or in your own words in chat).
+2. The `playwright-test-generator` subagent writes tests from the approved plan.
+3. `npm run lint`, then the `test-reviewer` subagent (two rounds at most).
+4. You read `npm run hitl -- diff` and approve.
+5. When the shop's markup changes, the `playwright-test-healer` subagent fixes locators and
+   waits. If it tries to change what a test checks, the hook blocks it and it writes its finding
+   to `hitl/findings.md` for you instead.
 
 `CLAUDE.md` holds the instructions every session gets; `RULES.md` holds the rules and what
 enforces each one. Inside this repository, Claude Code also reads the root `CLAUDE.md` and sees
@@ -96,7 +100,10 @@ baseline, and the history of approvals.
   ```
 
   `.claude/hooks/guard-commands.mjs` blocks the shell routes around the gate:
-  `--update-snapshots`, and writing or restoring the approval records or the baselines.
+  `--update-snapshots`, and writing or restoring the approval records, the baselines, the test
+  data, the configuration or the gate's own files.
+- **The gate protects itself.** Its code (`hitl/*.mjs`), hooks, settings and reviewer agent are
+  approved like the configuration, so an agent cannot switch the gate off by editing it.
 - **In CI**, `npm run hitl -- check` fails the build when anything is unapproved, whoever
   changed it.
 - **Approving** runs the lint, needs the reviewer's `pass` on the current content, shows you

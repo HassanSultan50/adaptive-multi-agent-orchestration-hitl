@@ -47,6 +47,16 @@ export function lintSource(source, file) {
     else if (!fs.existsSync(abs(plan))) findings.push({ file, line: 1, severity: 'error', rule: 'spec-header', message: `plan ${plan} does not exist` });
   }
 
+  // Tests take `test` from the shared fixtures, so every test gets the network blocking and the mocks.
+  if (/\.(spec|setup)\.ts$/.test(file)) {
+    for (const st of sf.statements) {
+      if (!ts.isImportDeclaration(st) || st.moduleSpecifier.text !== '@playwright/test') continue;
+      const names = st.importClause?.namedBindings && ts.isNamedImports(st.importClause.namedBindings)
+        ? st.importClause.namedBindings.elements.map((e) => (e.propertyName ?? e.name).text) : [];
+      if (names.includes('test')) add(st, 'error', 'fixtures-import', `import test and expect from ${CONFIG.supportDir}/fixtures.ts (relative path), not from @playwright/test, so outside calls stay blocked and the mocks are available`);
+    }
+  }
+
   const visit = (node) => {
     if (ts.isCallExpression(node)) {
       const n = name(node);

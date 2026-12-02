@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // PreToolUse hook for Bash. Blocks the shell routes around the approval gate: updating screenshot
-// baselines, and writing, moving or restoring the approval records or the baselines directly.
-// Exit 2 blocks the command and tells the agent why.
+// baselines, and writing, moving or restoring the approval records, the baselines, the test data,
+// the configuration or the gate's own files directly. Exit 2 blocks the command and tells the
+// agent why.
 import fs from 'node:fs';
 
 const block = (message) => {
@@ -31,7 +32,10 @@ if (writes('(approvals|reviews)\\.json')) {
 if (writes('__screenshots__')) {
   block('screenshot baselines are the human\'s: removing or replacing one would switch a visual check off or change what it expects.');
 }
-if (writes('(playwright\\.config\\.ts|hitl/config\\.json|test-data\\.ts)')) {
-  block('the suite\'s configuration and test data are the human\'s: describe the change in hitl/findings.md and let the human make it.');
+const { CONFIG } = await import(new URL('../../hitl/state.mjs', import.meta.url));
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const guarded = [...CONFIG.dataFiles, ...(CONFIG.configFiles ?? [])].map(escape);
+if (writes(`(${guarded.join('|')})`)) {
+  block('the test data, the suite\'s configuration and the gate\'s own files are the human\'s: describe the change in hitl/findings.md and let the human make it.');
 }
 process.exit(0);

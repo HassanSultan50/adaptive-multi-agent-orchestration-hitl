@@ -82,3 +82,10 @@ review packet shows it to the human.
 *Why:* the suite exists to find the bugs that cost money.
 *Enforced by:* `.claude/hooks/guard-tests.mjs` (skips and changed assertions are blocked),
 `hitl/cli.mjs check`, `hitl/packet.mjs`.
+
+**Rule 13. The gate protects itself.** The gate's own code (`hitl/*.mjs`), its hooks and settings
+(`.claude/`), the test-reviewer agent and `package.json` are approved as whole files, like the
+configuration (Rule 5).
+*Why:* an agent with a file-edit tool could otherwise switch the gate off by editing the hook
+that guards it. *Enforced by:* `.claude/hooks/guard-tests.mjs`, `.claude/hooks/guard-commands.mjs`
+(both refuse edits to the listed files once approved), `hitl/cli.mjs check` in CI.

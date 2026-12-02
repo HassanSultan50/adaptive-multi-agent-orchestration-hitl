@@ -1,9 +1,53 @@
 {
   "baselines": {},
   "config": {
+    ".claude/agents/test-reviewer.md": {
+      "approval": "A2",
+      "sha256": "0abd1e88b2da4b4a2b24c27c60a3fe09d522e62e92ffc29b85095b235ef8b26f"
+    },
+    ".claude/hooks/guard-commands.mjs": {
+      "approval": "A2",
+      "sha256": "d07e17f8898104d5360b0e59d0d614fd4714a5b271645e5c6cf93dfb7150fcc6"
+    },
+    ".claude/hooks/guard-tests.mjs": {
+      "approval": "A2",
+      "sha256": "38462c9cc29831cc95fd719edc302daab4f620a5978eb89ec796b063c28bab71"
+    },
+    ".claude/settings.json": {
+      "approval": "A2",
+      "sha256": "f86196bb52567c1710dd77ac823ff254001089903f0bb3a3305e755f656894e3"
+    },
+    "hitl/cli.mjs": {
+      "approval": "A2",
+      "sha256": "3fa65d575ff3bef187155c895ab7349fcaa7002242722d5bb9bac866db5d3ae2"
+    },
     "hitl/config.json": {
-      "approval": "A1",
-      "sha256": "f46c0c8a564e95b2726c330d44ae23138dd92c29ab494968562256d990e18628"
+      "approval": "A2",
+      "sha256": "ed154393b87eb3a52a0b8fdd260c676f6a2708bfba16b8e4ccca9866a6727826"
+    },
+    "hitl/lint.mjs": {
+      "approval": "A2",
+      "sha256": "474c84773e50ad6a76613223e418d58676b194e61e70e4aeef1e396ce5d9a07e"
+    },
+    "hitl/manifest.mjs": {
+      "approval": "A2",
+      "sha256": "6f9fc0ce1e8a6ba880e58d1de8fb96ba67cf8508d0ccb50c818a0c99b7a2d60e"
+    },
+    "hitl/packet.mjs": {
+      "approval": "A2",
+      "sha256": "a7c738a693e2767ce717706a105dd7390026bd2a11559a9edc1d47b34dba66c2"
+    },
+    "hitl/state.mjs": {
+      "approval": "A2",
+      "sha256": "a580e2b85d2cb8b84e9a27c090146b9dd7342cf5b49ce5877a35bb55d55fc1fb"
+    },
+    "hitl/update-baselines.mjs": {
+      "approval": "A2",
+      "sha256": "575328ddf200870658328e7f2376f54884659514c04bd944d0843e3ad6f9b07a"
+    },
+    "package.json": {
+      "approval": "A2",
+      "sha256": "460c81018d9a80cdefe6f96ecbe7db8130e6df090cfc47900c523d6e98d2af2f"
     },
     "playwright.config.ts": {
       "approval": "A1",
@@ -50,6 +94,28 @@
         "tests: tests/visual.spec.ts (new, never approved)"
       ],
       "words": "Approve all 24 (Recommended)"
+    },
+    {
+      "at": "2026-12-02T16:09:21Z",
+      "by": "human",
+      "confirmation": "in chat",
+      "entered_by": "agent",
+      "id": "A2",
+      "items": [
+        "config: package.json (new, never approved)",
+        "config: hitl/config.json (changed since approval)",
+        "config: hitl/cli.mjs (new, never approved)",
+        "config: hitl/state.mjs (new, never approved)",
+        "config: hitl/manifest.mjs (new, never approved)",
+        "config: hitl/lint.mjs (new, never approved)",
+        "config: hitl/packet.mjs (new, never approved)",
+        "config: hitl/update-baselines.mjs (new, never approved)",
+        "config: .claude/settings.json (new, never approved)",
+        "config: .claude/hooks/guard-tests.mjs (new, never approved)",
+        "config: .claude/hooks/guard-commands.mjs (new, never approved)",
+        "config: .claude/agents/test-reviewer.md (new, never approved)"
+      ],
+      "words": "Approve all 12 (Recommended)"
     }
   ],
   "plans": {

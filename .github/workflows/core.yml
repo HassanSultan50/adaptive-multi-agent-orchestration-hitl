@@ -1,0 +1,27 @@
+name: core
+
+# Every push: the leak scan and the structural checks cover the example too.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the leak scan reads the whole history
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Structural checks (rulebook, hooks, state, leaks)
+        run: python scripts/run_all_checks.py
+      - name: Leak scan of the git history
+        run: python scripts/checks/leak_scan.py --git-log

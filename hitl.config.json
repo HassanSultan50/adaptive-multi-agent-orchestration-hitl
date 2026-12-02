@@ -1,0 +1,30 @@
+{
+  "work_dir": "work",
+  "facts_file": "facts/facts.md",
+  "max_parallel_builders": 4,
+  "review": {
+    "min_score": 4,
+    "max_rounds": 2,
+    "rubric": {
+      "accuracy": "Every claim is supported by facts/facts.md; nothing is invented or inflated.",
+      "completeness": "Everything the brief asks for is there, and nothing it rules out.",
+      "clarity": "A busy reader gets the point from the first lines; plain words, no filler.",
+      "fit": "It suits the audience and the purpose the brief names."
+    }
+  },
+  "validator": {
+    "required_files": ["brief.md", "artifact.md"],
+    "checked_files": ["artifact.md"],
+    "placeholder_patterns": ["\\bTODO\\b", "\\bTBD\\b", "(?i)\\[insert", "\\bXXX\\b", "(?i)lorem ipsum"],
+    "banned_terms": ["revolutionary", "world-class", "game-changing", "guaranteed"],
+    "claim_terms": ["CSV export", "PDF export", "dark mode", "offline mode", "cloud sync", "Linux", "macOS", "Windows"],
+    "max_chars": 20000
+  },
+  "actions": [
+    {
+      "name": "publish-demo",
+      "pattern": "scripts/publish_demo\\.py",
+      "description": "the quick start's outward action: copies an approved artifact to published/<id>/"
+    }
+  ]
+}

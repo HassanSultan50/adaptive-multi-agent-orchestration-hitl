@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m hitl.queue:*)",
+      "Bash(python -m hitl.validate:*)",
+      "Bash(python -m hitl.review:*)",
+      "Bash(python -m hitl.packet:*)",
+      "Bash(python -m hitl.incidents:*)",
+      "Bash(python -m hitl.gate check:*)",
+      "Bash(python -m hitl.gate pending:*)",
+      "Bash(python scripts/run_all_checks.py:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\"", "timeout": 10}
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/no_questions_guard.py\"", "timeout": 5}
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_records.py\"", "timeout": 5}
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_records.py\"", "timeout": 5},
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/approval_gate.py\"", "timeout": 15}
+        ]
+      },
+      {
+        "matcher": "mcp__.*(upload|send|publish).*",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/approval_gate.py\"", "timeout": 15}
+        ]
+      }
+    ]
+  }
+}

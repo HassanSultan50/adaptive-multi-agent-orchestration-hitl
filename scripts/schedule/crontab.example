@@ -1,0 +1,5 @@
+# Linux (cron): weekdays at 07:30 and 13:30, local time. Install with `crontab -e`, replacing
+# /path/to/repo with the repository's absolute path and making sure `claude` and `python3` are
+# on cron's PATH (cron starts with a minimal environment).
+PATH=/usr/local/bin:/usr/bin:/bin
+30 7,13 * * 1-5 cd /path/to/repo && /bin/bash scripts/schedule/run.sh >/dev/null 2>&1

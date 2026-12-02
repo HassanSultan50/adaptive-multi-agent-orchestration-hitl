@@ -1,0 +1,106 @@
+{
+  "tests/accessibility.spec.ts": {
+    "at": "2026-12-02T15:38:03.593Z",
+    "cycle": "never approved",
+    "notes": "Round 2: every scanned page first proves it loaded with an exact h1 (Gear for the trail, Search results, both product names, Sign in, Your cart, Checkout), as the updated plan 1.1 and 1.2 ask, so a 404 or error page can no longer be scanned in its place.",
+    "rounds": 2,
+    "sha256": "d7950436b7d0568a6010a149c2891195bd15dae25e8bac71e534d49020c95328",
+    "verdict": "pass"
+  },
+  "tests/account.spec.ts": {
+    "at": "2026-12-02T15:32:37.360Z",
+    "cycle": "never approved",
+    "notes": "Every expect of plan account 2.1 to 2.3 and 3.1 to 3.2 has an exact assertion that fails on a wrong shop (heading, signed-in line, DS-1001 Delivered, prefilled email, signed-out status and Sign in link, alert, redirect URL); the saved session holds only the auth cookie, so each test keeps its own cart, and sign-out touches only its own context.",
+    "rounds": 1,
+    "sha256": "a036cd938dc663368273ef49542a48c583f234f31f904730e44e17aae20f4c09",
+    "verdict": "pass"
+  },
+  "tests/auth.setup.ts": {
+    "at": "2026-12-02T15:32:37.688Z",
+    "cycle": "never approved",
+    "notes": "Plan account 1.1: signs in with the demo test account through the shared fixtures (third parties blocked) and checks the Your account heading before saving storageState; playwright/.auth is gitignored.",
+    "rounds": 1,
+    "sha256": "b6613a371e207fc57a71aec6d9739c0db0c1b8088aa86515e6e97fc93f816fe7",
+    "verdict": "pass"
+  },
+  "tests/cart.spec.ts": {
+    "at": "2026-12-02T15:38:01.925Z",
+    "cycle": "never approved",
+    "notes": "Round 2: the round-1 condition is met; lines 53-55 poll the filtered add_to_cart list against exactly one event with the full payload, matching the updated plan 1.5, so a double-fired event now fails.",
+    "rounds": 2,
+    "sha256": "4bc0767be39a349a530dffd7a143d3267e631101726ffbe0ef30c4344e6ab1c8",
+    "verdict": "pass"
+  },
+  "tests/checkout.spec.ts": {
+    "at": "2026-12-02T15:38:03.251Z",
+    "cycle": "never approved",
+    "notes": "Round 2: plan 1.1 now expects exactly one purchase event with this order number, value 93.9 and currency EUR; lines 27-30 read the order number after line 23 waited for it and poll the filtered list, so a wrong amount, a wrong order or a double event fails.",
+    "rounds": 2,
+    "sha256": "026a75d5f27c3dbd2df031aed7feadd06218e469d4eaf24e03acb5f999af8bfb",
+    "verdict": "pass"
+  },
+  "tests/coupon.spec.ts": {
+    "at": "2026-12-02T15:32:38.676Z",
+    "cycle": "never approved",
+    "notes": "All six scenarios with exact messages and amounts (-€8.90, €4.90, €85.00, Free, €89.00, €93.90); the no-discount checks (toHaveCount(0)) run after the alert has shown the new page, so they cannot pass on the old one.",
+    "rounds": 1,
+    "sha256": "0b01afd1f791a9c97d7b8d8dbadb294a3341910d6aa92f224715e2603a9f4fb0",
+    "verdict": "pass"
+  },
+  "tests/out-of-stock.spec.ts": {
+    "at": "2026-12-02T15:32:39.005Z",
+    "cycle": "never approved",
+    "notes": "All four scenarios: stock line and disabled Add to cart by test id and role, exact status and alert texts; 1.4 opens /search?q=gaiters directly instead of typing in the box, which search.spec covers.",
+    "rounds": 1,
+    "sha256": "934db2c55bbc6a9981fc38d15daff87f8506f0ec0e1eeb3cd0c6c0cc6a230bc7",
+    "verdict": "pass"
+  },
+  "tests/product.spec.ts": {
+    "at": "2026-12-02T15:38:02.258Z",
+    "cycle": "never approved",
+    "notes": "Round 2: the condition is met; the 500 on line 35 carries the readable REVIEWS payload, so only a status check gives \"Reviews are unavailable right now.\" and a shop that ignores the status would show the 4.6 summary and fail; the optional comment (line 27) is in; plan 1.3 and 1.5 match.",
+    "rounds": 2,
+    "sha256": "645f14d83381e0d91df50708dbb1be3f396fb8a183219f1ca9395520b6ad5e8d",
+    "verdict": "pass"
+  },
+  "tests/search.spec.ts": {
+    "at": "2026-12-02T15:38:02.588Z",
+    "cycle": "never approved",
+    "notes": "Round 2: the condition is met; line 29 selects the option by its label \"Price: low to high\", as the updated plan 1.3 says, so swapped option labels would now fail.",
+    "rounds": 2,
+    "sha256": "250ca90eb6605b861f92ec07b3ffdb0273de3ed475f44d9c230e129238eaeb60",
+    "verdict": "pass"
+  },
+  "tests/seed.spec.ts": {
+    "at": "2026-12-02T15:32:40.024Z",
+    "cycle": "never approved",
+    "notes": "Seed only (config needs no plan for it): uses the shared fixtures, so third parties are blocked; a visible h1 is enough for a seed.",
+    "rounds": 1,
+    "sha256": "74f5e15f8e826c1d0ff9bf5b8b8c3b67200a5499e7e200f19aaa153a2c498013",
+    "verdict": "pass"
+  },
+  "tests/support/fixtures.ts": {
+    "at": "2026-12-02T15:38:02.917Z",
+    "cycle": "never approved",
+    "notes": "Round 2: the condition is met; mockReviews (line 44) answers only the given product, so a request for any other product falls to the abort and product 1.3 fails; the routeWebSocket catch-all (line 30) never connects to other hosts (a routed WebSocket connects only on connectToServer), and the comment points to serviceWorkers block in playwright.config.ts.",
+    "rounds": 2,
+    "sha256": "e66d4ff45791bac6f39ad279c3ffc02f02c333644d5873ff5bcdaa484cfa5182",
+    "verdict": "pass"
+  },
+  "tests/support/shop.ts": {
+    "at": "2026-12-02T15:32:40.694Z",
+    "cycle": "never approved",
+    "notes": "Actions and locators only (roles, labels, exact for Quantity, test ids), no assertions; every caller follows an action with a web-first assertion or an auto-waiting locator.",
+    "rounds": 1,
+    "sha256": "fda0d25b67542809727c7238583ebb4379979114ff52072cb2f67515d1c7ac4b",
+    "verdict": "pass"
+  },
+  "tests/visual.spec.ts": {
+    "at": "2026-12-02T15:32:46.691Z",
+    "cycle": "never approved",
+    "notes": "Covers plan quality 2.1 to 2.3: home masks the countdown and the recommendations, the product shot waits for the mocked reviews summary, the cart shot waits for the cart count; the skip is conditional on a missing approved baseline and carries its reason (Rule 4). Today all three skip, because no baseline exists yet.",
+    "rounds": 1,
+    "sha256": "8ddf7358c6ecd73e9c069e15ea60c3043cd59a2745073c373476e7de9dc11cb1",
+    "verdict": "pass"
+  }
+}

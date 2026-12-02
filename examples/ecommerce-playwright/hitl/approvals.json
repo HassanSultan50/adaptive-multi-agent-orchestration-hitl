@@ -1,0 +1,770 @@
+{
+  "baselines": {},
+  "config": {
+    "hitl/config.json": {
+      "approval": "A1",
+      "sha256": "f46c0c8a564e95b2726c330d44ae23138dd92c29ab494968562256d990e18628"
+    },
+    "playwright.config.ts": {
+      "approval": "A1",
+      "sha256": "c1ef18f40ac77822382a171f6b58690b6f728d0dab852ef62db294d2c35ec2e3"
+    }
+  },
+  "data": {
+    "tests/support/test-data.ts": {
+      "approval": "A1",
+      "sha256": "da7001fb744822baa2755afba7ec52f6cc3fec4d5960b822d816993c726e9318"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-02T15:51:11Z",
+      "by": "human",
+      "confirmation": "in chat",
+      "entered_by": "agent",
+      "id": "A1",
+      "items": [
+        "plan: specs/account.md (new, never approved)",
+        "plan: specs/cart.md (new, never approved)",
+        "plan: specs/checkout.md (new, never approved)",
+        "plan: specs/coupon.md (new, never approved)",
+        "plan: specs/out-of-stock.md (new, never approved)",
+        "plan: specs/product.md (new, never approved)",
+        "plan: specs/quality.md (new, never approved)",
+        "plan: specs/search.md (new, never approved)",
+        "data: tests/support/test-data.ts (new, never approved)",
+        "config: playwright.config.ts (new, never approved)",
+        "config: hitl/config.json (new, never approved)",
+        "tests: tests/accessibility.spec.ts (new, never approved)",
+        "tests: tests/account.spec.ts (new, never approved)",
+        "tests: tests/auth.setup.ts (new, never approved)",
+        "tests: tests/cart.spec.ts (new, never approved)",
+        "tests: tests/checkout.spec.ts (new, never approved)",
+        "tests: tests/coupon.spec.ts (new, never approved)",
+        "tests: tests/out-of-stock.spec.ts (new, never approved)",
+        "tests: tests/product.spec.ts (new, never approved)",
+        "tests: tests/search.spec.ts (new, never approved)",
+        "tests: tests/seed.spec.ts (new, never approved)",
+        "tests: tests/support/fixtures.ts (new, never approved)",
+        "tests: tests/support/shop.ts (new, never approved)",
+        "tests: tests/visual.spec.ts (new, never approved)"
+      ],
+      "words": "Approve all 24 (Recommended)"
+    }
+  ],
+  "plans": {
+    "specs/account.md": {
+      "approval": "A1",
+      "sha256": "8140bf4c7a7d04d86183b45a16223fd1dd349091044eaa3e0097dfb6add28405"
+    },
+    "specs/cart.md": {
+      "approval": "A1",
+      "sha256": "0dd461f787de457d4c9f21cbcfeabb1c8f8fc5e7da2c93923b5ae3504e2588d2"
+    },
+    "specs/checkout.md": {
+      "approval": "A1",
+      "sha256": "da74cd44336e1f43d349bccdd936b94a297fd25f8cb6895750095bd80cae81fa"
+    },
+    "specs/coupon.md": {
+      "approval": "A1",
+      "sha256": "dddc607ac479045f75507b899493f4d260e343bb1562b6fa4b2078a30bc13f6f"
+    },
+    "specs/out-of-stock.md": {
+      "approval": "A1",
+      "sha256": "2014db863fa0864f33ee9b7ec4569ff388e16732647d5502607023e5ab290d61"
+    },
+    "specs/product.md": {
+      "approval": "A1",
+      "sha256": "4c001003b2db0fd488d2d8c2080021dfe307dd8905c9e3b25d1e2a3452f7fece"
+    },
+    "specs/quality.md": {
+      "approval": "A1",
+      "sha256": "a7b30d806aa90785fee2fe8a7c18241e27b2b3a1da501a1794eb80fa13221be1"
+    },
+    "specs/search.md": {
+      "approval": "A1",
+      "sha256": "784fbc3b1cb60df83b7c4b13cbe81656e8a1dd878896210d050aee517541e2e9"
+    }
+  },
+  "tests": {
+    "tests/accessibility.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Accessibility, WCAG 2.1 A and AA > (describe)": {
+          "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "meaning": [
+            "data: pages = [ ['home page', '/', 'Gear for the trail'], ['search results', '/search?q=trail', 'Search results'], ['product page', `/products/${PRODUCTS.shoes.slug}`, PRODUCTS.shoes.name], ['out-of-stock product page', `/products/${PRODUCTS.jacket.slug}`, PRODUCTS.jacket.name], ['sign-in page', '/login', 'Sign in'], ] as const"
+          ],
+          "meaningHash": "861f8b556901f84a602aef20d43b3880aa2773495a40361259b193eda168563e"
+        },
+        "Accessibility, WCAG 2.1 A and AA > `${name} has no axe violations`": {
+          "bodyHash": "45543115c9ea3691d3e482223f4c7c2edd511a1ad4870d8db2731dd0193faede",
+          "meaning": [
+            "input: goto(path)",
+            "expect: expect().toHaveText(heading)",
+            "expect: expect(violations(await axe().analyze())).toEqual([])"
+          ],
+          "meaningHash": "c1ff3896f3c86b6315c75af0ba8aa6877ef392c32d95db25bd73e17e93454ea0"
+        },
+        "Accessibility, WCAG 2.1 A and AA > cart and checkout have no axe violations": {
+          "bodyHash": "9e440b285776c7baabfc9d31eb8eb5a395f89face63a804c65a96d349df3e541",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "expect: expect().toHaveText('1')",
+            "expect: expect().toHaveText('Your cart')",
+            "expect: expect(violations(await axe().analyze())).toEqual([])",
+            "input: goto('/checkout')",
+            "expect: expect().toHaveText('Checkout')",
+            "expect: expect(violations(await axe().analyze())).toEqual([])"
+          ],
+          "meaningHash": "0b751d6e06c1da295c39d2f1ca2b5ef71787d6ef7b8a9b05f3b5b6dfdf9f6307"
+        }
+      }
+    },
+    "tests/account.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Signed-in shopper > (describe)": {
+          "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "meaning": [
+            "setup: test.use({ storageState: AUTH_FILE })"
+          ],
+          "meaningHash": "4cb61857736d8d77d5a6e4cbd6003cf856147519658347c415d930f29b8f2a18"
+        },
+        "Signed-in shopper > gets the checkout email filled in": {
+          "bodyHash": "7a17ac2a64a277097c6e17bc74a2c7ed30087b84e8f53f2f51f47de48d772b0a",
+          "meaning": [
+            "call: addToCart(PRODUCTS.socks.slug, 1)",
+            "expect: expect().toHaveText('1')",
+            "input: goto('/checkout')",
+            "expect: expect().toHaveValue(DEMO_ACCOUNT.email)"
+          ],
+          "meaningHash": "e30b27b3c3cd026419baa21d5f90fca9a0b28b59064d417df95f92a24dcfeeaf"
+        },
+        "Signed-in shopper > sees the account page and past orders": {
+          "bodyHash": "a29cfc045c07434273d4eee6745817071ba7e531587bf24251a13ecc4436f6f8",
+          "meaning": [
+            "input: goto('/account')",
+            "expect: expect().toHaveText('Your account')",
+            "expect: expect().toHaveText(`Signed in as ${DEMO_ACCOUNT.email}`)",
+            "expect: expect().toContainText('Delivered')"
+          ],
+          "meaningHash": "6fc8b6bd4d86474e8bbd5ad258b55751d954c36a0d533f22e59f46ba4fea214d"
+        },
+        "Signed-in shopper > signs out": {
+          "bodyHash": "58476458117f8d31e90cb9002e01cdeab55bf37a269e725401563b7a6e79a4e1",
+          "meaning": [
+            "input: goto('/account')",
+            "expect: expect().toHaveText('You are signed out.')",
+            "expect: expect().toBeVisible()"
+          ],
+          "meaningHash": "49a6c540ccf54eab5c8477813b89820b61c5dca7005b84d5cb8307658cec2ae6"
+        },
+        "Signing in > rejects a wrong password": {
+          "bodyHash": "1b431b13ec4d51fb1790236aecd60bc408741ab210ddd765893997205959a013",
+          "meaning": [
+            "input: goto('/login')",
+            "input: fill(DEMO_ACCOUNT.email)",
+            "input: fill('wrong-password')",
+            "expect: expect().toHaveText('Wrong email or password.')"
+          ],
+          "meaningHash": "4fb7c80776a93697ae55457b56182946c1b9e6224e87e9ee9529155bf365d0f6"
+        },
+        "Signing in > sends a signed-out shopper to sign in": {
+          "bodyHash": "9b44eb421d3dce8600f35bf5fc2eed0ed3b490b38e0e11e9f76b0306c02bdaac",
+          "meaning": [
+            "input: goto('/account')",
+            "expect: expect().toHaveURL(/\\/login\\?next=\\/account$/)",
+            "expect: expect().toHaveText('Sign in')"
+          ],
+          "meaningHash": "ecea4483a990bfc7620f759fec62800a75553f0e4294f9839545cd3dc71be240"
+        }
+      }
+    },
+    "tests/auth.setup.ts": {
+      "approval": "A1",
+      "buckets": {
+        "sign in as the demo shopper": {
+          "bodyHash": "7cdaf6fa92a2622a333cac97b8edabab32976492fb3f22d0441be6a3ef70e057",
+          "meaning": [
+            "input: goto('/login')",
+            "input: fill(DEMO_ACCOUNT.email)",
+            "input: fill(DEMO_ACCOUNT.password)",
+            "expect: expect().toHaveText('Your account')",
+            "input: storageState({ path: AUTH_FILE })"
+          ],
+          "meaningHash": "7866acc9fda7e0bef81d3eca6c938766656ecc75e57c1cc2c2e50d553eb26c45"
+        }
+      }
+    },
+    "tests/cart.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Cart > adds a product to the cart": {
+          "bodyHash": "4067a3ed65d34def98ab1a52755cba29caceb78c52ecd12e24c2dda0ce7ac79e",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "expect: expect().toHaveText(`Added ${PRODUCTS.shoes.name} to your cart.`)",
+            "expect: expect().toHaveText('1')",
+            "expect: expect().toHaveText('€89.00')",
+            "expect: expect().toHaveText('€89.00')",
+            "expect: expect().toHaveText('€4.90')",
+            "expect: expect().toHaveText('€93.90')"
+          ],
+          "meaningHash": "912b0476d24abe5a95162507aef3ef5d96d017b09821f09851a0fe777ea3990f"
+        },
+        "Cart > changes the quantity and updates the totals": {
+          "bodyHash": "b9dca8569954af7c58e98358ef4462273dd12c4b78e283b6ee86e8ffd078a59b",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "expect: expect().toHaveText('1')",
+            "call: setQuantity(PRODUCTS.shoes.name, 2)",
+            "expect: expect().toHaveText(`Updated ${PRODUCTS.shoes.name}.`)",
+            "expect: expect().toHaveText('2')",
+            "expect: expect().toHaveText('€178.00')",
+            "expect: expect().toHaveText('Free')",
+            "expect: expect().toHaveText('€178.00')"
+          ],
+          "meaningHash": "456a252b1b9a14f891e968523e34e919620d538e9de5f007e60f3fd62fb29849"
+        },
+        "Cart > refuses more than the stock": {
+          "bodyHash": "5550168fee6fc2eba9236f9012f57d42fbeb23031bbd5d7a38bad176474ee931",
+          "meaning": [
+            "call: addToCart(PRODUCTS.headlamp.slug, 4)",
+            "expect: expect().toHaveText('Only 3 left in stock.')",
+            "expect: expect().toHaveURL(new RegExp(`/products/${PRODUCTS.headlamp.slug}$`))",
+            "expect: expect().toHaveText('0')"
+          ],
+          "meaningHash": "2d96cfa2b611ce9a7c9ca21ace1963f6e41ca0c0c083d581379c6e70de45d3a2"
+        },
+        "Cart > removes a product": {
+          "bodyHash": "10e5eaf1a5b759db922db40ba351dc66705dc8dec038813a6112094005f1ee60",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "expect: expect().toHaveText('1')",
+            "call: removeFromCart(PRODUCTS.shoes.name)",
+            "expect: expect().toHaveText(`Removed ${PRODUCTS.shoes.name}.`)",
+            "expect: expect().toHaveText('Your cart is empty.')",
+            "expect: expect().toHaveText('0')"
+          ],
+          "meaningHash": "311d4aedb2336d9ab72e9ac6d5b1ddaf02d29fad3cca6689a5b1aad702bb2c2b"
+        },
+        "Cart > reports add_to_cart to analytics": {
+          "bodyHash": "e85e94622e09747c57ab19ee8397eddd6f0b24e8b589e7e2fc5622ab025ff4ec",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 2)",
+            "expect: expect.poll(() => analyticsEvents.filter((e) => e.event === 'add_to_cart')).toEqual([ { event: 'add_to_cart', product: PRODUCTS.shoes.slug, quantity: 2, value: 178, currency: 'EUR' }, ])"
+          ],
+          "meaningHash": "d7527524382f743d1291b656f2f812bbf872b33155fc00a63fe7ea29e0b4c3c2"
+        }
+      }
+    },
+    "tests/checkout.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Checkout > (beforeEach)": {
+          "bodyHash": "8dbecb546b6af9f71c4a75832bef1b19587dfee6e47fbb07a85b2d7566376911",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "expect: expect().toHaveText('1')",
+            "input: goto('/checkout')"
+          ],
+          "meaningHash": "39aaaa080263b794310436d958e19b505906f0c32ad2032fa7d8c0600ee9bba7"
+        },
+        "Checkout > charges express delivery": {
+          "bodyHash": "e96b5f429d158496d64fe8c6b3d0e2e62543844fdc88b49f5062cd67d44c8811",
+          "meaning": [
+            "call: fillShipping(CUSTOMER)",
+            "input: check()",
+            "expect: expect().toHaveText('Pay €98.90')"
+          ],
+          "meaningHash": "a145254dd6c30330cafb765ccef2b67a95e8f3eefcb1fe5624fa2fcfee26df04"
+        },
+        "Checkout > completes 3-D Secure authentication": {
+          "bodyHash": "04edc675069c211f87dc99e9e9d7204f68af857a125c6908553b8402e00ed243",
+          "meaning": [
+            "call: fillShipping(CUSTOMER)",
+            "call: payWithCard(TEST_CARDS.needsAuthentication)",
+            "expect: expect().toHaveText('Authenticate your payment')",
+            "expect: expect().toHaveText('Thank you! Your order is confirmed.')"
+          ],
+          "meaningHash": "e0752ab408c2758e3061696473a13fd6180b5bbbc6df2624adc5664507a585ff"
+        },
+        "Checkout > keeps the order open when authentication fails": {
+          "bodyHash": "00e9d2e07e1225620e9e0b1389e378abfedac6e6d170be200893834a691282c9",
+          "meaning": [
+            "call: fillShipping(CUSTOMER)",
+            "call: payWithCard(TEST_CARDS.needsAuthentication)",
+            "expect: expect().toHaveText('Authentication failed. Try another card.')",
+            "expect: expect().toHaveText('Pay €93.90')"
+          ],
+          "meaningHash": "382d00e5504a031210d8c237d817c581c38753b937fd24a6e28a4bdcd004b683"
+        },
+        "Checkout > pays with a test card and confirms the order": {
+          "bodyHash": "679e1fa84dbc851d44bf090c346ca045bee531bd7761b7833dcfe310379083d5",
+          "meaning": [
+            "call: fillShipping(CUSTOMER)",
+            "expect: expect().toHaveText('Pay €93.90')",
+            "call: payWithCard(TEST_CARDS.succeeds)",
+            "expect: expect().toHaveText('Thank you! Your order is confirmed.')",
+            "expect: expect().toHaveText(/^DS-[A-Z0-9]{6}$/)",
+            "expect: expect().toHaveText('€93.90')",
+            "expect: expect().toHaveText('0')",
+            "expect: expect.poll(() => analyticsEvents.filter((e) => e.event === 'purchase')).toEqual([ { event: 'purchase', order, value: 93.9, currency: 'EUR' }, ])"
+          ],
+          "meaningHash": "9be4291aaa917a0e3f8da7691c7a8dabafc3fd094d19f8c52d6304ed5583db1f"
+        },
+        "Checkout > refuses card numbers that are not test cards": {
+          "bodyHash": "6a09ff189b564f903d464e12004835b60c3a475631bbc1de84de47b3b68d6288",
+          "meaning": [
+            "call: fillShipping(CUSTOMER)",
+            "call: payWithCard(TEST_CARDS.notATestCard)",
+            "expect: expect().toHaveText('TestPay only accepts test card numbers in test mode.')"
+          ],
+          "meaningHash": "73c22d1949a39e6d31b6bce60406802d03b262676f454c099654622ecb5de754"
+        },
+        "Checkout > shows a decline for the declined test card": {
+          "bodyHash": "57631edbe93c7686ccfd315ad7f3feff82f8c5d68f6e9b47e0cfd24009d7610d",
+          "meaning": [
+            "call: fillShipping(CUSTOMER)",
+            "call: payWithCard(TEST_CARDS.declined)",
+            "expect: expect().toHaveText('Your card was declined.')",
+            "expect: expect().toHaveText('Pay €93.90')"
+          ],
+          "meaningHash": "51d9592274a67816b11fdaf35ab0c1f88a9ee758c3cbc551e81826ce2c4a1d64"
+        },
+        "Checkout > validates the shipping form": {
+          "bodyHash": "d69f00b1ced36d1a4246be9c18972a571e5ff85aad6da358c70de4ae172334b3",
+          "meaning": [
+            "expect: expect().toContainText('Check your details')",
+            "expect: expect().toContainText('Enter your email address')",
+            "expect: expect().toContainText('Choose a country')",
+            "expect: expect().toHaveAttribute('aria-invalid', 'true')"
+          ],
+          "meaningHash": "33ca65fb34ca0e63e49d29d916951f9a94a6e79e00c5f11f52c260532fdc8e54"
+        }
+      }
+    },
+    "tests/coupon.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Coupons > applies a percentage coupon": {
+          "bodyHash": "d67f392d4058237bf25652f38d6d1798d33d3b943587c302c09a1b3e92ef2f8b",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "call: applyCoupon(COUPONS.percent)",
+            "expect: expect().toHaveText('Coupon SAVE10 applied: 10% off.')",
+            "expect: expect().toHaveText('-€8.90')",
+            "expect: expect().toHaveText('€4.90')",
+            "expect: expect().toHaveText('€85.00')"
+          ],
+          "meaningHash": "412f6cf618c2a67216010a5d5678599071728eb0ce805c90855f90816b638ae6"
+        },
+        "Coupons > applies free shipping": {
+          "bodyHash": "03a6ecbdd60d8afaffbfa6effd374830922af86371d6858eaa070e659e30bba4",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "call: applyCoupon(COUPONS.freeShipping)",
+            "expect: expect().toHaveText('Coupon FREESHIP applied: free standard shipping.')",
+            "expect: expect().toHaveText('Free')",
+            "expect: expect().toHaveText('€89.00')"
+          ],
+          "meaningHash": "ad11796a6910dc78405925c9f556ad57c55555528d3a61cbf8785fd492e90757"
+        },
+        "Coupons > enforces a minimum spend": {
+          "bodyHash": "63273b9b5215b82635efe6b23aa5bf50ab54f5d3f8db67dd8021d4a0679a8d49",
+          "meaning": [
+            "call: addToCart(PRODUCTS.socks.slug, 1)",
+            "call: applyCoupon(COUPONS.minimumSpend)",
+            "expect: expect().toHaveText('WELCOME5 needs a subtotal of €50.00 or more.')",
+            "expect: expect().toHaveCount(0)"
+          ],
+          "meaningHash": "fce7bb0a58a32030e1b1294014cd3b37783a3b034b4e244b03ea3021a72d3fdb"
+        },
+        "Coupons > rejects an expired coupon": {
+          "bodyHash": "5f8c6b806d3bf3dd498a4e5e87e9a01d2490bf39a400cc173b4a4a5b1392b5b4",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "call: applyCoupon(COUPONS.expired)",
+            "expect: expect().toHaveText('This coupon has expired.')",
+            "expect: expect().toHaveCount(0)",
+            "expect: expect().toHaveText('€93.90')"
+          ],
+          "meaningHash": "d6b7e74ee7ea017dc98cb13f74e91b65d41347fa774e8ab98e1ae07731156916"
+        },
+        "Coupons > rejects an unknown coupon": {
+          "bodyHash": "721489ada331dde8890a611b1ded8b358f326cedf84274d75d4f7eafd990384f",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "call: applyCoupon(COUPONS.unknown)",
+            "expect: expect().toHaveText('Unknown coupon code.')",
+            "expect: expect().toHaveText('€93.90')"
+          ],
+          "meaningHash": "57917aaf6494a1201e20aab2a4edfe4799cff283e2ecfdd38c868da223dffd4a"
+        },
+        "Coupons > removes a coupon": {
+          "bodyHash": "0ee14522915e7a9ed9ced1d9828c663478532f9b5d6e6ba223fcdcb500fa743f",
+          "meaning": [
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "call: applyCoupon(COUPONS.percent)",
+            "expect: expect().toHaveText('€85.00')",
+            "expect: expect().toHaveText('Coupon removed.')",
+            "expect: expect().toHaveText('€93.90')"
+          ],
+          "meaningHash": "73f0f601829d8b1a485719848fdacc3cc62088d601f4d3805ddf8392dc74ad77"
+        }
+      }
+    },
+    "tests/out-of-stock.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Out of stock > cannot be added to the cart": {
+          "bodyHash": "cd612890c535f65f56efdc92f47eafcbdc48014ebc9cbb37c71a7cea5942457c",
+          "meaning": [
+            "input: goto(`/products/${PRODUCTS.jacket.slug}`)",
+            "expect: expect().toHaveText('Out of stock')",
+            "expect: expect().toBeDisabled()"
+          ],
+          "meaningHash": "3eaa05cbbb1f5b5a654d94570fe4541e7286d204b8ab83c59bb774a38c820310"
+        },
+        "Out of stock > is marked in search results": {
+          "bodyHash": "b601a0fb84ab7001377e689d3f8ff068e6d2c104fb7471cda413a07d20fa8c36",
+          "meaning": [
+            "input: goto('/search?q=gaiters')",
+            "expect: expect().toContainText('Out of stock')"
+          ],
+          "meaningHash": "80392c98724bfa75fdf55a6bcdc33f307f587dd51a25eeeb405038e23f92bd9b"
+        },
+        "Out of stock > lets a shopper ask to hear when it is back": {
+          "bodyHash": "dd066506dcaffbf199c6fa6157cd277530d3f6675ca114077ac26fa326912d15",
+          "meaning": [
+            "input: goto(`/products/${PRODUCTS.jacket.slug}`)",
+            "input: fill(CUSTOMER.email)",
+            "expect: expect().toHaveText(`We will email ${CUSTOMER.email} when ${PRODUCTS.jacket.name} is back in stock.`)"
+          ],
+          "meaningHash": "431d686fe2ca955042e3fce0f01365dc96ec61b7dc01bd153f472bf9a5aeff7f"
+        },
+        "Out of stock > rejects an invalid email for the reminder": {
+          "bodyHash": "5e3338119e53a030490a1eca72830d53120d99a3a5b9aecba45343e7d71685de",
+          "meaning": [
+            "input: goto(`/products/${PRODUCTS.jacket.slug}`)",
+            "input: fill('not-an-email')",
+            "expect: expect().toHaveText('Enter a valid email address.')"
+          ],
+          "meaningHash": "3aaed2e06541d2fe98ff62dd5cecb271ff57a8b7f46cdb136bd10f51e6468b1d"
+        }
+      }
+    },
+    "tests/product.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Product page > says so when the reviews service fails": {
+          "bodyHash": "26835d5fe72fdd1d5dcd8a714d52545582e28369eb397de637ece9399d2e45b7",
+          "meaning": [
+            "input: route(REVIEWS_API, (route) => route.fulfill({ status: 500, json: REVIEWS['trail-running-shoes'], headers: { 'access-control-allow-origin': '*' } }))",
+            "input: goto(`/products/${PRODUCTS.shoes.slug}`)",
+            "expect: expect().toHaveText('Reviews are unavailable right now.')"
+          ],
+          "meaningHash": "dc9fc9f7e6d0cfad87d3bdeec1be402c4c83fba975579b86a9a6e09fd7c8bcbd"
+        },
+        "Product page > says so when the reviews service is unreachable": {
+          "bodyHash": "c4d42002960bb45886aa4eaad8fcb0490d8164c99c0ce259bcf532cc0cb32099",
+          "meaning": [
+            "input: goto(`/products/${PRODUCTS.shoes.slug}`)",
+            "expect: expect().toHaveText('Reviews are unavailable right now.')"
+          ],
+          "meaningHash": "f21542164267515168f46ffeaf6652ce8823edf126c36b3d837dd737e9bba039"
+        },
+        "Product page > shows reviews from the reviews service": {
+          "bodyHash": "b2c16614848d99eda19f26fa8ebb3c73d329432bd84d79fa5e6ff5b47d8f9e19",
+          "meaning": [
+            "call: mockReviews('trail-running-shoes')",
+            "input: goto(`/products/${PRODUCTS.shoes.slug}`)",
+            "expect: expect().toHaveText('Rated 4.6 out of 5 from 128 reviews')",
+            "expect: expect().toContainText('Great grip on wet rock.')"
+          ],
+          "meaningHash": "472a427fd6dea6159b09aeb3f69b85a3acea0e031954824ab61456a61ef5a679"
+        },
+        "Product page > shows the name, price and stock": {
+          "bodyHash": "a5e2963a3b40ac37e698f9f438572856d44c0605c93313cf46f2d97845faf0d3",
+          "meaning": [
+            "input: goto(`/products/${PRODUCTS.shoes.slug}`)",
+            "expect: expect().toHaveText(PRODUCTS.shoes.name)",
+            "expect: expect().toHaveText(PRODUCTS.shoes.price)",
+            "expect: expect().toHaveText('In stock')"
+          ],
+          "meaningHash": "4dcf95d62d7b155f4efc754898254de94d18e8d62f2e6673b7f36b7007ad3a0b"
+        },
+        "Product page > warns when only a few are left": {
+          "bodyHash": "eda703616b4449e4afeefeda73047cf4f902d451e094a8557f82b5df9fc8633b",
+          "meaning": [
+            "input: goto(`/products/${PRODUCTS.headlamp.slug}`)",
+            "expect: expect().toHaveText('Only 3 left')"
+          ],
+          "meaningHash": "c7a7a8a3a5d0944f3f85b416e3f92b239fcd4d4e66ab2ddb70c42a5aa40cc8f3"
+        }
+      }
+    },
+    "tests/search.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Search > finds a product by name": {
+          "bodyHash": "fbd26bf04517100d5719ea1fe4685fa74fea15de733b161ed961ad16230ec44d",
+          "meaning": [
+            "input: goto('/')",
+            "call: search('socks')",
+            "expect: expect().toHaveURL(/\\/search\\?q=socks/)",
+            "expect: expect().toHaveText('1 product for “socks”')",
+            "expect: expect().toHaveText([PRODUCTS.socks.name])"
+          ],
+          "meaningHash": "983aec838cbbe21595da50b40c98b039337cc093e20417f693c8bf1dd96b9265"
+        },
+        "Search > shows an empty state when nothing matches": {
+          "bodyHash": "a19ef5ebd55b625b8a395d47779a2a9ab84f10da62b1a00ef6894174cb3c725d",
+          "meaning": [
+            "input: goto('/')",
+            "call: search('unicorn')",
+            "expect: expect().toHaveText('No products match “unicorn”.')",
+            "expect: expect().toHaveCount(0)"
+          ],
+          "meaningHash": "0f8a8d3065e1c08a27dda9f06a43046a4cba76c75390b4c0a7e5f53b7cd7bfaf"
+        },
+        "Search > sorts results by price": {
+          "bodyHash": "0055f6c5b25a5a3757838705001b89212b286cce93f77babe722c9ba9dade95a",
+          "meaning": [
+            "input: goto('/search?q=trail')",
+            "expect: expect().toHaveText([PRODUCTS.shoes.name, PRODUCTS.backpack.name, PRODUCTS.gaiters.name])",
+            "input: selectOption({ label: 'Price: low to high' })",
+            "expect: expect().toHaveText([PRODUCTS.gaiters.name, PRODUCTS.backpack.name, PRODUCTS.shoes.name])"
+          ],
+          "meaningHash": "3c3500fa39bf6736efad09c31cec2c9d1f4c7c363ddb3a6ab1da719160a249d9"
+        }
+      }
+    },
+    "tests/seed.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Seed > seed": {
+          "bodyHash": "fe9b251c4d2f25be8d1219919ad815a190748109378637bb430fc517b60cfac4",
+          "meaning": [
+            "input: goto('/')",
+            "expect: expect().toBeVisible()"
+          ],
+          "meaningHash": "9513618988d5fa41f5c1d5641558fa7bceeddffa194da2c0bbd893f06147de8f"
+        }
+      }
+    },
+    "tests/support/fixtures.ts": {
+      "approval": "A1",
+      "buckets": {
+        "(file)": {
+          "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "meaning": [
+            "data: AUTH_FILE = 'playwright/.auth/shopper.json'",
+            "data: REVIEWS_API = '**/reviews.example.invalid/v1/products/*'",
+            "data: ANALYTICS_API = '**/analytics.example.invalid/collect'"
+          ],
+          "meaningHash": "2fabf58c307afaab3fb90ed143b6eec95d2b398e3dc46a63dc1874030a594bb2"
+        },
+        "missingBaseline": {
+          "bodyHash": "8b546a6c2b44ed804109eff506348e632ab7be64ff5fb4095ea56e12991184fb",
+          "meaning": [
+            "data: file = testInfo.snapshotPath(name, { kind: 'screenshot' })"
+          ],
+          "meaningHash": "e7af674f22675b518551e059526a0823928ade7c29eb38a755823fd96edfe5bf"
+        },
+        "test.analyticsEvents": {
+          "bodyHash": "279153df7033e736df3bf03a37b15e2031f78633b878b9c84e4d9848820da985",
+          "meaning": [
+            "input: route(ANALYTICS_API, async (route) => { events.push(JSON.parse(route.request().postData() ?? '{}')); await route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } }); })"
+          ],
+          "meaningHash": "ac9a2897f1e1e48028235644a06abb0c34bf797a4078c612c0f522151318ceeb"
+        },
+        "test.axe": {
+          "bodyHash": "16342c930a97ffaf5e737b6d242753f36500f3c8877dd4445ff49272ab6679d7",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "test.context": {
+          "bodyHash": "5578c02e3efddb486e112ad8daa871a96dd5fea42ccfb9e7cb0f71c2e5566132",
+          "meaning": [
+            "data: shopHost = new URL(baseURL ?? 'http://127.0.0.1').host",
+            "input: route((url) => url.host !== shopHost, (route) => route.abort('blockedbyclient'))",
+            "input: routeWebSocket((url) => url.host !== shopHost, (ws) => ws.close({ code: 1008, reason: 'blocked by the test suite' }))"
+          ],
+          "meaningHash": "e32ffd77f173397ae200a0715850bce863fe72fd404f2993046da833f444066a"
+        },
+        "test.mockReviews": {
+          "bodyHash": "2c13e8c2434694b7958fbd57bb0a79bf7d63e16089143a33b717c97f60db9c4c",
+          "meaning": [
+            "input: route(`**/reviews.example.invalid/v1/products/${slug}`, (route) => route.fulfill({ json: REVIEWS[slug], headers: { 'access-control-allow-origin': '*' } }))"
+          ],
+          "meaningHash": "929f6e6e5d8713ea1444ab5532f786ae26b299b44e5ab4e6e8687458b3b411c0"
+        },
+        "violations": {
+          "bodyHash": "b2f998aecd5940453fd1d1a7fb56c8f24a913fdf964e5aa543f267a335deabe7",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    "tests/support/shop.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Shop.addToCart": {
+          "bodyHash": "0c86cdb293098af18f5acaa31d4273253722d4e05eac5b7a5a3618147cdd24c4",
+          "meaning": [
+            "input: goto(`/products/${slug}`)",
+            "input: fill(String(quantity))"
+          ],
+          "meaningHash": "9bb311296b364ffe7d6202c660b994e27056b8d6931754c591d3878093691296"
+        },
+        "Shop.alert": {
+          "bodyHash": "be9ad771a71fbec84c7cd4122373aa1a3abe981b521287b4a0ad160953f021c2",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.amount": {
+          "bodyHash": "af874a2837a975416d224b677561d4a78a5b1d89bb2db65b854c13017be7f38e",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.applyCoupon": {
+          "bodyHash": "9dd637c477cb91414923af71b906d5d22e271fbdd3650d4ca26095e4aefb2a90",
+          "meaning": [
+            "input: fill(code)"
+          ],
+          "meaningHash": "99886c5945ee7be310fdeb582b4fbb9713e9133b7fb105b5674f3e2b1d9d9fe1"
+        },
+        "Shop.cartCount": {
+          "bodyHash": "73cfa8185508c0a97b3776c0e37aabd6aa6d46cf03ad5fa65168b393a7158f26",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.cartLine": {
+          "bodyHash": "39a143cfa4433ee41f704d8735ae80747b2ffa9811c40cda8a65dafd30983641",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.constructor": {
+          "bodyHash": "d5db812dbc7d0d126823b69de4f71e5e938f18feaef4fe7da478eb23bf90e6de",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.fillShipping": {
+          "bodyHash": "b2898ac0692976d6b11efc831671aa844098ce22e3d706af92879b0cd528791c",
+          "meaning": [
+            "input: fill(customer.email)",
+            "input: fill(customer.name)",
+            "input: fill(customer.address)",
+            "input: fill(customer.city)",
+            "input: fill(customer.postcode)",
+            "input: selectOption(customer.country)"
+          ],
+          "meaningHash": "f06066ba59f2b658817ee599a611f41b999180f5bdb33db1670b12f191ea4f7b"
+        },
+        "Shop.heading": {
+          "bodyHash": "3b5c37027efdfda4dff9ca122f6ed8531cf5008d5f28a2e1754ebd6507ac5d5a",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.payWithCard": {
+          "bodyHash": "e11a928555b53211bdf39965b086ac324a8e1517e9b9d2a14c31cc0ccf07498a",
+          "meaning": [
+            "input: fill(cardNumber)",
+            "input: fill(TEST_CARDS.expiry)",
+            "input: fill(TEST_CARDS.cvc)",
+            "input: fill(CUSTOMER.name)"
+          ],
+          "meaningHash": "d8f6226d6c7bcdb45552eedcb112bfbecaa7dd7dff71c31523b8862e36aa012d"
+        },
+        "Shop.removeFromCart": {
+          "bodyHash": "53f49a17ce6cdfb0c68a90aa38624ed521349ded94844948c71d2bb8a1e2955c",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.resultLinks": {
+          "bodyHash": "0f673669deaa6c9797bef0c7d01615b0080c5e9d58db1a2a88efc88f383d8d57",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.resultsSummary": {
+          "bodyHash": "77d46a4f33e40dd2fe3ee0850f13906a08654fae5836dbbd207b5c57ed30bb0c",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.search": {
+          "bodyHash": "faab2aad5e742e7e41c176d1ecd77033605af0a8d66c36a096a5b03421120fd4",
+          "meaning": [
+            "input: fill(term)",
+            "input: press('Enter')"
+          ],
+          "meaningHash": "548e07b0fab8d8cd32f259dcec5520758cf66755ad3af7337efa7602ed8d0575"
+        },
+        "Shop.searchBox": {
+          "bodyHash": "e589c57b9eceb8a048c75d5755ff8ea03782f45cb3f9a0933b81d5c020493b4c",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "Shop.setQuantity": {
+          "bodyHash": "08d832cb051b9593df041925416f7ed6d6be29912ba77a42a5f575c88a54117f",
+          "meaning": [
+            "input: fill(String(quantity))"
+          ],
+          "meaningHash": "9ea3fa62b4bbab6c576f9d506db7ba492b225c5cc7dadc6070dbc4a3870337da"
+        },
+        "Shop.status": {
+          "bodyHash": "556c9283699689840eb457083dbf3466f2bea1e25a98a5cc3369759351640b9b",
+          "meaning": [],
+          "meaningHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    "tests/visual.spec.ts": {
+      "approval": "A1",
+      "buckets": {
+        "Visual checks > (describe)": {
+          "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "meaning": [
+            "details: { tag: '@visual' }"
+          ],
+          "meaningHash": "6fb4cf8acd45e3af01e985a74faac8f93684475007990a21125434f7b4a11c40"
+        },
+        "Visual checks > cart with one item": {
+          "bodyHash": "ceabfaf0ac191b62cc0c4dbe3cd0f088c3ac3e2c75e77ef7ebef273d938deacb",
+          "meaning": [
+            "data: missing = missingBaseline(testInfo, 'cart.png')",
+            "annotation: test.skip(missing !== '', missing)",
+            "call: addToCart(PRODUCTS.shoes.slug, 1)",
+            "expect: expect().toHaveText('1')",
+            "expect: expect().toHaveScreenshot('cart.png', { fullPage: true })"
+          ],
+          "meaningHash": "67ebb13913d1c4a42f508d69475a8d56421d3e677a0feaf9555c08bc1084b92d"
+        },
+        "Visual checks > home page": {
+          "bodyHash": "5b9b328194abe0b36022a4577460ecc73e55317eba35d381caee59f292987dee",
+          "meaning": [
+            "data: missing = missingBaseline(testInfo, 'home.png')",
+            "annotation: test.skip(missing !== '', missing)",
+            "input: goto('/')",
+            "expect: expect().toHaveScreenshot('home.png', { fullPage: true, mask: [page.getByTestId('deal-countdown'), page.getByTestId('recommendations')], })"
+          ],
+          "meaningHash": "ba8a43541721fc4408561aec721362d41ed0289ea325726f0b635cb9679d1617"
+        },
+        "Visual checks > product page with reviews": {
+          "bodyHash": "58c8bfb17440af5f554ecaaee613495df23c479df5410e65578d949e11221009",
+          "meaning": [
+            "data: missing = missingBaseline(testInfo, 'product.png')",
+            "annotation: test.skip(missing !== '', missing)",
+            "call: mockReviews('trail-running-shoes')",
+            "input: goto(`/products/${PRODUCTS.shoes.slug}`)",
+            "expect: expect().toBeVisible()",
+            "expect: expect().toHaveScreenshot('product.png', { fullPage: true })"
+          ],
+          "meaningHash": "1d3c09a2d66510742a3b0fbc16e7e9a2a80c9e9f5011dc4efe36648c76e4da42"
+        }
+      }
+    }
+  },
+  "version": 1
+}

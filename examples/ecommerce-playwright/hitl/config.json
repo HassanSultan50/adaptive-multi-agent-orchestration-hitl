@@ -1,0 +1,13 @@
+{
+  "testsDir": "tests",
+  "plansDir": "specs",
+  "supportDir": "tests/support",
+  "snapshotsDir": "tests/__screenshots__",
+  "dataFiles": ["tests/support/test-data.ts"],
+  "configFiles": ["playwright.config.ts", "hitl/config.json"],
+  "seedFiles": ["tests/seed.spec.ts"],
+  "requireReview": true,
+  "maxReviewRounds": 2,
+  "allowedTargets": ["127.0.0.1", "localhost"],
+  "allowedTestCards": ["4242424242424242", "4000000000000002", "4000002760003184"]
+}
